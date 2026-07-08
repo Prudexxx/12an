@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 шагов + ежедневник</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #f5f7fb;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .app {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            padding: 2rem 1.5rem;
+            transition: 0.2s;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+        .main-btn {
+            background: #eef2f6;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 1 0 auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .main-btn:hover {
+            background: #dce3ec;
+            transform: scale(0.97);
+        }
+        .main-btn:active {
+            background: #cbd5e1;
+        }
+        .back-btn {
+            background: #f1f5f9;
+            border: 1px solid #d1d9e6;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-btn:hover {
+            background: #e2e8f0;
+        }
+        .content-area {
+            min-height: 280px;
+            background: #fafcff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #eef2f8;
+        }
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            margin: 1.2rem 0;
+        }
+        .step-btn {
+            background: #eef2f6;
+            border: none;
+            padding: 0.7rem 0.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #0f172a;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+        .step-btn:hover {
+            background: #dce3ec;
+            transform: scale(0.96);
+        }
+        .step-content {
+            background: #f1f6fd;
+            padding: 1.2rem 1.5rem;
+            border-radius: 24px;
+            margin: 1.2rem 0 0.5rem;
+            border-left: 4px solid #3b82f6;
+        }
+        .step-content h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+        .step-text {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .daily-entry {
+            background: #f1f6fd;
+            padding: 1.2rem 1.5rem;
+            border-radius: 24px;
+            border-left: 4px solid #8b5cf6;
+        }
+        .daily-entry strong {
+            color: #1e293b;
+        }
+        .long-text {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 24px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            font-size: 1rem;
+            border: 1px solid #e9edf4;
+        }
+        .empty-state {
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .flex {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        hr {
+            border: none;
+            border-top: 2px dashed #dce3ec;
+            margin: 1.5rem 0;
+        }
+        .tag {
+            background: #dbeafe;
+            color: #1e4b8a;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        .mt-2 { margin-top: 1rem; }
+        .today-label {
+            background: #dbeafe;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #1e4b8a;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <h1>📋 Навигатор</h1>
+
+    <div class="main-menu" id="mainMenu">
+        <button class="main-btn" data-view="daily">📅 Ежедневник</button>
+        <button class="main-btn" data-view="ip">🔢 IP № 9</button>
+        <button class="main-btn" data-view="steps1">🧭 12 шагов (Вопросы )</button>
+        <button class="main-btn" data-view="steps2">📘 12 шагов (Ответы)</button>
+    </div>
+
+    <div id="backWrapper" class="hidden">
+        <button class="back-btn" id="backBtn">← Назад</button>
+    </div>
+
+    <div class="content-area" id="contentArea">
+        <div class="empty-state">⬅️ Нажмите одну из кнопок</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const ipLongText = `"1. Чистый ли я сегодня?",
+    "2. Как я поступал по-новому?",
+    "3. Управляла ли сегодня моей жизнью болезнь?",
+    "4. Если да, то как именно?",
+    "5. Что я сегодня сделал такого, чего лучше было бы не делать?",
+    "6. Что я сегодня не сделал из того, что хотел?",
+    "7. Был ли я сегодня добр к себе?",
+    "8. Как именно?",
+    "9. Был ли сегодняшний день хорошим?",
+    "10. Был ли я счастлив?",
+    "11. Был ли я спокоен?",
+    "12. Разговаривал ли я сегодня со своим спонсором?",
+    "13. Был ли я сегодня на собрании?",
+    "14. Где?",
+    "15. Делился ли я своим опытом, силами и надеждой?",
+    "16. Каким именно людям в моей жизни я сегодня доверяю?",
+    "17. Кто доверяет мне сегодня?",
+    "18. Читал ли я сегодня нашу литературу?",
+    "19. По каким шагам я сегодня осознанно работал?",
+    "20. Признавал ли я сегодня свое бессилие?",
+    "21. Получалось ли у меня сегодня довериться моей Высшей Силе?",
+    "22. Что нового я узнал о себе сегодня?",
+    "23. Возмещал ли я сегодня ущерб?",
+    "24. Возместил ли его полностью?",
+    "25. Признавал ли я сегодня перед кем-либо свою вину?",
+    "26. Беспокоился ли я о вчерашнем или завтрашнем дне?",
+    "27. Могу ли я принять себя сегодня таким, какой я есть?",
+    "28. Чувствовал ли я себя сегодня частью человечества?",
+    "29. Позволял ли я себе сегодня поступки, продиктованные одержимостью чем-либо?",
+    "30. Что такого дал мне сегодня Бог (Высшая Сила), за что можно быть благодарным?",
+    "31. Сделал ли я сегодня что-нибудь, чтобы нанести вред себе или кому-либо еще?",
+    "32. Если да, что именно?",
+    "33. Готов ли я сегодня меняться?",
+    "34. Молился или медитировал ли я сегодня?",
+    "35. Как это повлияло на мою жизнь?",
+    "36. Какие духовные принципы я смог применить сегодня в своей жизни?",
+    "37. Было ли сегодня для меня самым важным в жизни остаться чистым?",
+    "38. Посвящал ли я свое время и силы другим, не ожидая ничего взамен?",
+    "39. Был ли сегодня в моей жизни страх?",
+    "40. Испытывал ли я сильные чувства радости или боли?",
+    "41. Звонил ли я или виделся сегодня с кем-нибудь в программе?",
+    "42. Молился ли я сегодня о чьем-либо благополучии?",
+    "43. Был ли я счастлив сегодня?",
+    "44. Вел ли я себя сегодня спокойно?",
+    "45. Помнил ли я осознанно о том, что у меня сегодня есть выбор?"`;
+
+
+
+        const stepsMethod = [
+            'Шаг 1: Мы признали свое бессилие перед алкоголем, признали, что мы потеряли контроль над собой.',
+            'Шаг 2: Пришли к убеждению, что только Сила, более могущественная, чем мы, может вернуть нам здравомыслие.',
+            'Шаг 3: Приняли решение препоручить нашу волю и нашу жизнь Богу, как мы Его понимали.',
+            'Шаг 4: Глубоко и бесстрашно оценили себя и свою жизнь с нравственной точки зрения.',
+            'Шаг 5: Признали перед Богом, собой и каким-либо другим человеком истинную природу наших заблуждений.',
+            'Шаг 6: Полностью подготовили себя к тому, чтобы Бог избавил нас от всех наших недостатков.',
+            'Шаг 7: Смиренно просили Его исправить наши изъяны.',
+            'Шаг 8: Составили список всех тех людей, кому мы причинили зло, и преисполнены желанием загладить свою вину перед ними.',
+            'Шаг 9: Лично возместили причинённый этим людям ущерб где только возможно, кроме тех случаев, когда это могло повредить им или кому-либо другому.',
+            'Шаг 10: Продолжали самоанализ и, когда допускали ошибки, сразу признавали это.',
+            'Шаг 11: Стремились путем молитвы и размышления углубить соприкосновение с Богом, как мы понимали Его, молясь лишь о знании Его воли, которую нам надлежит исполнить, и о даровании силы для этого.',
+            'Шаг 12: Достигнув духовного пробуждения, к которому привели эти Шаги, мы старались донести смысл наших идей до других людей и применять эти принципы во всех наших делах'
+        ];
+
+        let currentView = 'main';
+        let currentStepList = [];
+        let currentStepIndex = -1;
+
+        const mainMenu = document.getElementById('mainMenu');
+        const backWrapper = document.getElementById('backWrapper');
+        const backBtn = document.getElementById('backBtn');
+        const contentArea = document.getElementById('contentArea');
+
+        function renderMainMenu() {
+            mainMenu.classList.remove('hidden');
+            backWrapper.classList.add('hidden');
+            currentView = 'main';
+            currentStepIndex = -1;
+            contentArea.innerHTML = `<div class="empty-state">⬅️ Нажмите одну из кнопок</div>`;
+        }
+
+        function showViewWithBack(htmlContent) {
+            mainMenu.classList.add('hidden');
+            backWrapper.classList.remove('hidden');
+            contentArea.innerHTML = htmlContent;
+        }
+
+        function renderDaily() {
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const todayKey = `${month}-${day}`;
+
+            let greetingText = null;
+            if (typeof DAILY_GREETINGS !== 'undefined' && DAILY_GREETINGS[todayKey]) {
+                greetingText = DAILY_GREETINGS[todayKey];
+            }
+
+            let html = `<div class="daily-entry">`;
+            html += `<div class="today-label">📅 Сегодня ${todayKey}</div>`;
+            if (greetingText) {
+                html += `<p style="font-size: 1.15rem; margin: 10px 0 4px;">${greetingText}</p>`;
+            } else {
+                html += `<p style="color: #64748b; margin: 10px 0 4px;">Нет записи на сегодня.</p>`;
+            }
+            html += `</div>`;
+            if (typeof DAILY_GREETINGS !== 'undefined' && Object.keys(DAILY_GREETINGS).length > 0) {
+                html += `<hr><div style="font-size:0.9rem; color:#475569;">`;
+                const sortedKeys = Object.keys(DAILY_GREETINGS).sort();
+                for (const key of sortedKeys) {
+                    const isToday = (key === todayKey) ? '⭐ ' : '';
+                    html += `<div style="padding: 6px 0; border-bottom:1px solid #e9edf4;"></div>`;
+                }
+            } else {
+                html += `<hr><div style="color: #94a3b8;">Записей в ежедневнике нет.</div>`;
+            }
+            html += `</div>`;
+            showViewWithBack(html);
+            currentView = 'daily';
+        }
+
+        function renderIp() {
+            const html = `<div class="long-text">🔹 <strong>IP № 9</strong><br><br>${ipLongText}</div>`;
+            showViewWithBack(html);
+            currentView = 'ip';
+        }
+
+        function renderStepButtons(stepArray, viewType) {
+            const title = viewType === 'steps1' ? '12 шагов (руководство)' : '12 шагов (методичка)';
+            let html = `<div><strong>${title}</strong> — выберите шаг:</div>`;
+            html += `<div class="step-grid">`;
+            for (let i = 0; i < 12; i++) {
+                html += `<button class="step-btn" data-step-index="${i}" data-viewtype="${viewType}">${i+1} шаг</button>`;
+            }
+            html += `</div>`;
+            html += `<div id="stepDetailContainer" class="step-content hidden"><h3>Детали шага</h3><div id="stepDetailText"></div></div>`;
+            showViewWithBack(html);
+            currentView = viewType;
+            currentStepList = stepArray;
+            currentStepIndex = -1;
+        }
+
+        function showStepDetail(index, stepArray, viewType) {
+            currentStepIndex = index;
+            const container = document.getElementById('stepDetailContainer');
+            const textDiv = document.getElementById('stepDetailText');
+            if (container && textDiv) {
+                container.classList.remove('hidden');
+                const stepText = stepArray[index] || 'Описание отсутствует';
+                const stepNum = index + 1;
+                textDiv.innerHTML = `<strong>Шаг ${stepNum}</strong><br><br><div class="step-text">${stepText}</div>`;
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        document.querySelectorAll('.main-btn[data-view]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const view = this.dataset.view;
+                switch(view) {
+                    case 'daily': renderDaily(); break;
+                    case 'ip': renderIp(); break;
+                    case 'steps1': renderStepButtons(stepsGuide, 'steps1'); break;
+                    case 'steps2': renderStepButtons(stepsMethod, 'steps2'); break;
+                    default: break;
+                }
+            });
+        });
+
+        backBtn.addEventListener('click', function() {
+            renderMainMenu();
+            currentStepIndex = -1;
+            currentView = 'main';
+        });
+
+        contentArea.addEventListener('click', function(e) {
+            const target = e.target.closest('.step-btn');
+            if (!target) return;
+            const idx = parseInt(target.dataset.stepIndex, 10);
+            const viewType = target.dataset.viewtype;
+            if (isNaN(idx) || idx < 0 || idx > 11) return;
+            let arr = (viewType === 'steps1') ? stepsGuide : stepsMethod;
+            if (arr && arr.length === 12) {
+                showStepDetail(idx, arr, viewType);
+            }
+        });
+
+        renderMainMenu();
+
+        if (typeof DAILY_GREETINGS === 'undefined') {
+            window.DAILY_GREETINGS = {};
+            console.warn('DAILY_GREETINGS не найден, использована заглушка.');
+        }
+    })();
+</script>
+<script src="egednevnik.js"></script>
+<script src="12.js"></script>
+</body>
+</html> 
