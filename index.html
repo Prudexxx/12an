@@ -5,181 +5,193 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>12 шагов + ежедневник</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-        body {
-            background: #f5f7fb;
-            display: flex;
-            justify-content: center;
-            padding: 2rem 1rem;
-            margin: 0;
-            min-height: 100vh;
-        }
-        .app {
-            max-width: 800px;
-            width: 100%;
-            background: white;
-            border-radius: 32px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-            padding: 2rem 1.5rem;
-            transition: 0.2s;
-        }
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .main-menu {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 2rem;
-        }
-        .main-btn {
-            background: #eef2f6;
-            border: none;
-            padding: 0.8rem 1.6rem;
-            border-radius: 60px;
-            font-weight: 500;
-            font-size: 1rem;
-            color: #1e293b;
-            cursor: pointer;
-            transition: 0.15s;
-            flex: 1 0 auto;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-        .main-btn:hover {
-            background: #dce3ec;
-            transform: scale(0.97);
-        }
-        .main-btn:active {
-            background: #cbd5e1;
-        }
-        .back-btn {
-            background: #f1f5f9;
-            border: 1px solid #d1d9e6;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            font-weight: 500;
-            color: #1e293b;
-            cursor: pointer;
-            transition: 0.15s;
-            margin-bottom: 1.5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .back-btn:hover {
-            background: #e2e8f0;
-        }
-        .content-area {
-            min-height: 280px;
-            background: #fafcff;
-            border-radius: 28px;
-            padding: 1.5rem;
-            border: 1px solid #eef2f8;
-        }
-        .step-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 12px;
-            margin: 1.2rem 0;
-        }
-        .step-btn {
-            background: #eef2f6;
-            border: none;
-            padding: 0.7rem 0.2rem;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            color: #0f172a;
-            cursor: pointer;
-            transition: 0.1s;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            text-align: center;
-        }
-        .step-btn:hover {
-            background: #dce3ec;
-            transform: scale(0.96);
-        }
-        .step-content {
-            background: #f1f6fd;
-            padding: 1.2rem 1.5rem;
-            border-radius: 24px;
-            margin: 1.2rem 0 0.5rem;
-            border-left: 4px solid #3b82f6;
-        }
-        .step-content h3 {
-            margin-top: 0;
-            color: #0f172a;
-        }
-        .step-text {
-            white-space: pre-wrap;
-            line-height: 1.8;
-            font-size: 1rem;
-        }
-        .daily-entry {
-            background: #f1f6fd;
-            padding: 1.2rem 1.5rem;
-            border-radius: 24px;
-            border-left: 4px solid #8b5cf6;
-        }
-        .daily-entry strong {
-            color: #1e293b;
-        }
-        .long-text {
-            background: #f8fafc;
-            padding: 1.5rem;
-            border-radius: 24px;
-            line-height: 1.7;
-            white-space: pre-wrap;
-            font-size: 1rem;
-            border: 1px solid #e9edf4;
-        }
-        .empty-state {
-            color: #94a3b8;
-            text-align: center;
-            padding: 2rem 0;
-        }
-        .hidden {
-            display: none !important;
-        }
-        .flex {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        hr {
-            border: none;
-            border-top: 2px dashed #dce3ec;
-            margin: 1.5rem 0;
-        }
-        .tag {
-            background: #dbeafe;
-            color: #1e4b8a;
-            padding: 2px 12px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-        }
-        .mt-2 { margin-top: 1rem; }
-        .today-label {
-            background: #dbeafe;
-            padding: 4px 14px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            color: #1e4b8a;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-    </style>
+    * {
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+        background: #f5f7fb;
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+        margin: 0;
+        min-height: 100vh;
+    }
+    .app {
+        max-width: 800px;
+        width: 100%;
+        background: white;
+        border-radius: 32px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        padding: 2rem 1.5rem;
+        transition: 0.2s;
+    }
+    h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .main-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 2rem;
+    }
+    .main-btn {
+    background: #eef2f6;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 60px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #1e293b;
+    cursor: pointer;
+    transition: 0.15s;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+    .main-btn:hover {
+        background: #dce3ec;
+        transform: scale(0.97);
+    }
+    .main-btn:active {
+        background: #cbd5e1;
+    }
+    .back-btn {
+        background: #f1f5f9;
+        border: 1px solid #d1d9e6;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 500;
+        color: #1e293b;
+        cursor: pointer;
+        transition: 0.15s;
+        margin-bottom: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .back-btn:hover {
+        background: #e2e8f0;
+    }
+    .content-area {
+        min-height: 280px;
+        background: #fafcff;
+        border-radius: 28px;
+        padding: 1.5rem;
+        border: 1px solid #eef2f8;
+    }
+    .step-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 12px;
+        margin: 1.2rem 0;
+    }
+    .step-btn {
+        background: #eef2f6;
+        border: none;
+        padding: 0.7rem 0.2rem;
+        border-radius: 40px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #0f172a;
+        cursor: pointer;
+        transition: 0.1s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        text-align: center;
+        word-break: break-word;
+        white-space: normal;
+        line-height: 1.3;
+        min-height: 48px;
+    }
+    .step-btn:hover {
+        background: #dce3ec;
+        transform: scale(0.96);
+    }
+    .step-content {
+        background: #f1f6fd;
+        padding: 1.2rem 1.5rem;
+        border-radius: 24px;
+        margin: 1.2rem 0 0.5rem;
+        border-left: 4px solid #3b82f6;
+    }
+    .step-content h3 {
+        margin-top: 0;
+        color: #0f172a;
+    }
+    .step-text {
+        white-space: pre-wrap;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+    .daily-entry {
+        background: #f1f6fd;
+        padding: 1.2rem 1.5rem;
+        border-radius: 24px;
+        border-left: 4px solid #8b5cf6;
+    }
+    .daily-entry strong {
+        color: #1e293b;
+    }
+    .long-text {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 24px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        font-size: 1rem;
+        border: 1px solid #e9edf4;
+    }
+    .empty-state {
+        color: #94a3b8;
+        text-align: center;
+        padding: 2rem 0;
+    }
+    .hidden {
+        display: none !important;
+    }
+    .flex {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    hr {
+        border: none;
+        border-top: 2px dashed #dce3ec;
+        margin: 1.5rem 0;
+    }
+    .tag {
+        background: #dbeafe;
+        color: #1e4b8a;
+        padding: 2px 12px;
+        border-radius: 30px;
+        font-size: 0.8rem;
+    }
+    .mt-2 { margin-top: 1rem; }
+    .today-label {
+        background: #dbeafe;
+        padding: 4px 14px;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        color: #1e4b8a;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+</style>        
 </head>
 <body>
 <div class="app" id="app">
@@ -187,9 +199,11 @@
 
     <div class="main-menu" id="mainMenu">
         <button class="main-btn" data-view="daily">📅 Ежедневник</button>
-        <button class="main-btn" data-view="ip">🔢 IP № 9</button>
-        <button class="main-btn" data-view="steps1">🧭 12 шагов (Вопросы )</button>
-        <button class="main-btn" data-view="steps2">📘 12 шагов (Ответы)</button>
+        <button class="main-btn" data-view="ip">🔢 IP № 9 самоанализ(10шаг)</button>
+        <button class="main-btn" data-view="steps1">🧭 12 шагов (Вопросы-ответы по базовому тексту )</button>
+<a href="https://prudexxx.github.io/12/"><button class="main-btn" data-view="steps2">📘 12 шагов (Вопросы-Ответы по руководству (до 7 шага))</button></a>
+
+
     </div>
 
     <div id="backWrapper" class="hidden">
